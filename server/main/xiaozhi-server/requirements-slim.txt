@@ -1,0 +1,36 @@
+# -*- coding:utf-8 -*-
+# Slim requirements for VPS deployment (no torch, no local models)
+# Only cloud-based providers: GroqASR, EdgeTTS, OpenAI-compatible LLM
+
+# --------- Core dependencies ---------
+websockets==14.2
+numpy==1.26.4
+pyyml==0.0.2
+opuslib_next==1.1.5
+pydub==0.25.1
+
+# --------- Cloud provider clients ---------
+openai==2.8.1
+edge_tts==7.2.6
+requests==2.32.5
+httpx==0.28.1
+
+# --------- Server framework ---------
+aiohttp==3.13.2
+aiohttp_cors==0.8.1
+
+# --------- VAD (ONNX-based, no torch needed) ---------
+# NOTE: silero_vad pip package is NOT included because it transitively
+# requires torch (~2GB). The server loads silero_vad.onnx directly via
+# onnxruntime. The ONNX model file must be mounted in the container.
+onnxruntime==1.21.1
+
+# --------- Utilities ---------
+loguru==0.7.3
+PyJWT==2.10.1
+Jinja2==3.1.6
+aioconsole==0.8.2
+ruamel.yaml==0.18.16
+chardet==5.2.0
+psutil==7.1.3
+portalocker==3.2.0

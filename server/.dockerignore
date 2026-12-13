@@ -1,0 +1,14 @@
+.git
+__pycache__
+*.pyc
+.env
+Dockerfile
+tmp/
+data/
+main/xiaozhi-server/mysql/
+main/xiaozhi-server/models/
+main/xiaozhi-server/test/
+main/xiaozhi-server/performance_tester/
+main/xiaozhi-server/uploadfile/
+main/xiaozhi-server/music/
+*.sock

@@ -1,0 +1,45 @@
+# Docker Compose for VPS deployment
+# Only two services: xiaozhi-server (slim) + OpenClaw
+# No MySQL, no Redis, no manager-web
+
+version: '3'
+services:
+  # Slim Xiaozhi ESP32 Server
+  xiaozhi-server:
+    build:
+      context: ../../server
+      dockerfile: Dockerfile-slim
+    container_name: xiaozhi-server
+    restart: always
+    environment:
+      - TZ=UTC
+      - PYTHONIOENCODING=utf-8
+      - LANG=C.UTF-8
+    ports:
+      # WebSocket server (ESP32 connects here)
+      - "8000:8000"
+      # HTTP server (OTA + Vision + Push API)
+      - "8003:8003"
+    volumes:
+      # Config file (mount your .config.yaml)
+      - ./data:/opt/xiaozhi-esp32-server/data
+      # VAD model files
+      - ./models/snakers4_silero-vad:/opt/xiaozhi-esp32-server/models/snakers4_silero-vad
+    networks:
+      - xiaozhi-net
+  # OpenClaw (your existing instance)
+  # Uncomment and configure if you want Docker to manage OpenClaw too
+  # If OpenClaw is already running on the VPS, use network_mode: host instead
+  #
+  # openclaw:
+  #   image: your-openclaw-image
+  #   container_name: openclaw
+  #   restart: always
+  #   ports:
+  #     - "8001:8001"
+  #   networks:
+  #     - xiaozhi-net
+
+networks:
+  xiaozhi-net:
+    driver: bridge

@@ -1,0 +1,31 @@
+tmp/
+components/
+managed_components/
+build/
+dist/
+.vscode/
+.devcontainer/
+sdkconfig.old
+sdkconfig
+dependencies.lock
+.env
+releases/
+main/assets/lang_config.h
+main/mmap_generate_emoji.h
+.DS_Store
+.cache
+*.pyc
+*.bin
+mmap_generate_*.h
+.clangd
+
+# ---- Cortana: private / local-only files (never commit) ----
+# Personal knowledge base for the AI (template: personal_info.example.h)
+main/boards/sp-esp32-s3-1.28-box/personal_info.h
+# Server configs hold API keys (template: data/.config.example.yaml)
+server/main/xiaozhi-server/data/*
+!server/main/xiaozhi-server/data/.config.example.yaml
+server/main/xiaozhi-server/tmp/
+.venv/
+*.log
+.claude/

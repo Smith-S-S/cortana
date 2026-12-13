@@ -118,9 +118,6 @@ async def main():
         "=======The above is the websocket protocol address, do not access via browser======="
     )
     logger.bind(tag=TAG).info(
-        "To test websocket, please open test/test_page.html in Chrome"
-    )
-    logger.bind(tag=TAG).info(
         "=============================================================\n"
     )
 

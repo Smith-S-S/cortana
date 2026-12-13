@@ -34,3 +34,10 @@ ruamel.yaml==0.18.16
 chardet==5.2.0
 psutil==7.1.3
 portalocker==3.2.0
+
+# --------- Imported at startup (found by a clean-venv boot test, 2026-12-13) ---------
+cryptography
+mcp==1.22.0
+bs4==0.0.2
+markitdown==0.1.3
+cnlunar==0.2.0
